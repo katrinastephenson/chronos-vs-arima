@@ -587,17 +587,19 @@
       <div class="finals reveal" id="finals"></div>
       <div class="cols" style="--cols: 1.5fr 1fr">
         <ol class="takes reveal">
-          <li><b>No trend, no gap.</b> On the mortgage rate, zero-shot Chronos-2 matched a hand-built ARIMA. Neither beat the naive forecast by more than 5%.</li>
-          <li><b>The trend decided it.</b> On deposits, ARIMA's drift term projected the growth and cut the error in half.</li>
-          <li><b>Two kinds of work.</b> ARIMA takes effort up front and can be checked before it forecasts. Chronos-2 takes none, and can only be judged afterward.</li>
+          <li><b>Mortgage rate (no steady trend):</b> Chronos-2 matched ARIMA with no fitting (MAE 0.173 vs 0.178). Neither beat the naive forecast by more than 5%.</li>
+          <li><b>Deposits (upward trend):</b> ARIMA was clearly more accurate (MAE 67.6 vs 138.2 billion dollars). Its drift term carried the trend forward, while Chronos-2 forecast too low in all 104 weeks.</li>
+          <li><b>Effort and checking:</b> ARIMA needs identification, estimation and residual checks for each series, and can be checked before it forecasts. Chronos-2 needs none, and can only be judged by its forecasts.</li>
+          <li><b>Zero-shot is not decision-free:</b> how much history we gave Chronos-2 changed its deposit forecasts substantially.</li>
         </ol>
         <div class="limits reveal">
           <h3>Limitations</h3>
           <ul>
             <li>Two series, one horizon (13 weeks), eight windows.</li>
-            <li>Chronos-2's deposit forecasts changed with the length of history supplied: in a follow-up check, MAE relative to naive fell from 1.01 to 0.42 with five years of history.</li>
+            <li>The history-length check was run after seeing the results, and only for Chronos-2.</li>
             <li>The ARIMA residuals show some remaining autocorrelation.</li>
           </ul>
+          <p style="margin:.7rem 0 0"><b>Next:</b> more series and horizons, the same history check for ARIMA, other pretrained models.</p>
         </div>
       </div>
     </div>
