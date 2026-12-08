@@ -711,7 +711,14 @@
     S('rect', { x: X(o.testStart), y: m.t, width: X(n - 1) - X(o.testStart), height: H - m.t - m.b, class: 'ov-test' }, svg);
     S('path', { d: pathD(v.map((q, i) => [X(i), Y(q)])), pathLength: 1, class: 'ov-line' }, svg);
     S('circle', { cx: X(n - 1), cy: Y(v[n - 1]), r: 3.5, fill: '#f0c674' }, svg);
-    S('text', { x: X(n - 1) - 8, y: Y(v[n - 1]) + (key === 'deposits' ? 30 : -10), 'text-anchor': 'end', fill: '#f0c674', 'font-size': 13, 'font-weight': 700 }, svg, FMT[key].big(v[n - 1]));
+    if (key === 'deposits') {
+      const lx = X(n - 1), ly = Y(v[n - 1]), i0 = Math.max(0, Math.round((lx - 64 - m.l) / (W - m.l - m.r) * (n - 1)));
+      const by = Math.max(...v.slice(i0).map(Y)) + 26;
+      S('line', { x1: lx, x2: lx, y1: ly + 6, y2: by - 14, stroke: '#f0c674', 'stroke-opacity': .55 }, svg);
+      S('text', { x: lx, y: by, 'text-anchor': 'end', fill: '#f0c674', 'font-size': 13, 'font-weight': 700 }, svg, FMT[key].big(v[n - 1]));
+    } else {
+      S('text', { x: X(n - 1) - 8, y: Y(v[n - 1]) - 10, 'text-anchor': 'end', fill: '#f0c674', 'font-size': 13, 'font-weight': 700 }, svg, FMT[key].big(v[n - 1]));
+    }
     S('text', { x: X(o.testStart) - 6, y: m.t + 12, 'text-anchor': 'end', class: 'ax' }, svg, 'test period →');
   };
   overview('mortgage30'); overview('deposits');
