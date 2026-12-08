@@ -430,14 +430,13 @@
           <li><b>Same family as language models.</b> Its network is a transformer encoder that follows the design of the T5 language model.&#8288;<span class="cite">[1]</span></li>
         </ul>
         <div class="tape reveal" id="tape">
-          <div class="tape-head"><span class="l">ARIMA</span><span class="m">TALE OF THE TAPE</span><span class="r">Chronos-2</span></div>
-          <div class="tape-row"><span class="l"><b>2</b> and <b>7</b> coefficients</span><span class="m">Parameters</span><span class="r"><b id="bigN">119</b> <b>million</b></span></div>
+          <div class="tape-head"><span class="l">ARIMA</span><span class="m">HOW THEY COMPARE</span><span class="r">Chronos-2</span></div>
+          <div class="tape-row"><span class="l"><b>2</b> and <b>7</b> coefficients</span><span class="m">Parameters</span><span class="r"><b id="bigN">120</b> <b>million</b>&#8288;<span class="cite">[1]</span></span></div>
           <div class="tape-row"><span class="l">This one series</span><span class="m">Learns from</span><span class="r">Other series, before our project began</span></div>
           <div class="tape-row"><span class="l">Difference, choose orders, check residuals</span><span class="m">Analyst work</span><span class="r">None</span></div>
           <div class="tape-row"><span class="l">Re-estimated at every forecast origin</span><span class="m">Fitted to our data</span><span class="r">Never</span></div>
           <div class="tape-row"><span class="l">Forecast &plusmn; 1.28 standard errors</span><span class="m">80% prediction interval</span><span class="r">Its 10th to 90th predicted percentiles</span></div>
           <div class="tape-row"><span class="l">Yes, with residual diagnostics</span><span class="m">Checkable before forecasting</span><span class="r">No</span></div>
-          <p class="note" style="margin:.4rem 0 0; max-width:none">119 million is the count from the <code style="background:rgb(255 255 255/.1);padding:.1em .3em;border-radius:5px">amazon/chronos-2</code> weights in our run;&#8288;<span class="cite">[5]</span> the paper reports 120M.&#8288;<span class="cite">[1]</span></p>
         </div>
       </div>
     </div>
@@ -756,7 +755,7 @@
   PLAY.c4 = async () => {
     const rows = $$('#tape .tape-row'); rows.forEach(r => r.classList.remove('on'));
     await wait(500);
-    for (const [i, r] of rows.entries()) { r.classList.add('on'); if (i === 0) tween(1300, p => { $('#bigN').textContent = Math.round(119 * p); }); await wait(420); }
+    for (const [i, r] of rows.entries()) { r.classList.add('on'); if (i === 0) tween(1300, p => { $('#bigN').textContent = Math.round(120 * p); }); await wait(420); }
   };
   if (reduce) $$('#tape .tape-row').forEach(r => r.classList.add('on'));
 
