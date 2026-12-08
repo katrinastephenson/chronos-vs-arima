@@ -374,11 +374,11 @@
       <div class="cols">
         <div class="arena reveal">
           <svg id="ov-mortgage30" class="fit" viewBox="0 0 560 270" role="img" aria-label="Line chart of the 30-year mortgage rate, weekly, 2000 to 2026, with the last 104 weeks shaded as the test period"></svg>
-          <p class="cap"><b>30-year mortgage rate (percent).</b> The average interest rate on new 30-year fixed-rate home loans in the U.S. each week. Source: Freddie Mac survey, via FRED.&#8288;<span class="cite">[3]</span> 1,402 weeks.</p>
+          <p class="cap"><b>30-year mortgage rate (percent).</b> The average interest rate on new 30-year fixed-rate home loans in the U.S. each week. Source: Freddie Mac survey, via FRED.&#8288;<span class="cite">[8]</span> 1,402 weeks.</p>
         </div>
         <div class="arena reveal">
           <svg id="ov-deposits" class="fit" viewBox="0 0 560 270" role="img" aria-label="Line chart of total deposits at U.S. commercial banks, weekly, 2000 to 2026, with the last 104 weeks shaded as the test period"></svg>
-          <p class="cap"><b>Commercial bank deposits ($ trillions).</b> Total dollars held in deposit accounts at all U.S. commercial banks each week, seasonally adjusted. Source: Federal Reserve H.8 release, via FRED.&#8288;<span class="cite">[4]</span> 1,401 weeks.</p>
+          <p class="cap"><b>Commercial bank deposits ($ trillions).</b> Total dollars held in deposit accounts at all U.S. commercial banks each week, seasonally adjusted. Source: Federal Reserve H.8 release, via FRED.&#8288;<span class="cite">[9]</span> 1,401 weeks.</p>
         </div>
       </div>
       <p class="note reveal" style="margin-top:.8rem">Shaded: the test period, the last 104 weeks of each series (November 2024 to November 2026). Everything before it is history only.</p>
@@ -395,9 +395,9 @@
       <div class="cols" style="--cols: 1fr 1fr">
         <ol class="steps reveal" id="steps">
           <li>Difference the series until it looks stationary.</li>
-          <li>Read the ACF and PACF of the differences to choose p and q.&#8288;<span class="cite">[2,7]</span></li>
+          <li>Read the ACF and PACF of the differences to choose p and q.&#8288;<span class="cite">[4,5]</span></li>
           <li>Compare candidate orders by BIC and estimate by maximum likelihood.</li>
-          <li>Check the residuals: ACF and the Ljung-Box test.&#8288;<span class="cite">[8]</span></li>
+          <li>Check the residuals: ACF and the Ljung-Box test.&#8288;<span class="cite">[6]</span></li>
           <li>Keep the orders fixed and re-estimate the coefficients at each of the 8 forecast origins.</li>
         </ol>
         <div class="arena eqcard reveal">
@@ -409,7 +409,7 @@
             <li><b>&beta;</b>: the drift, the mean weekly change. Zero for a model without drift.</li>
             <li><b>w<sub>t</sub></b>: white noise.</li>
           </ul>
-          <p class="cap">80% prediction interval: the forecast plus or minus 1.28 standard errors.&#8288;<span class="cite">[2]</span></p>
+          <p class="cap">80% prediction interval: the forecast plus or minus 1.28 standard errors.&#8288;<span class="cite">[4]</span></p>
         </div>
       </div>
     </div>
@@ -462,7 +462,7 @@
           <svg viewBox="0 0 120 64" aria-hidden="true"><line x1="22" y1="6" x2="22" y2="56" stroke="#6f63b8"/><text x="19" y="14" text-anchor="end" fill="#b9aedb" font-size="9">7%</text><text x="19" y="52" text-anchor="end" fill="#b9aedb" font-size="9">6%</text><path d="M24 36 L38 30 L52 34 L66 32" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M66 32 L114 14 L114 50 Z" fill="rgb(165 149 255 / .28)"/><path d="M66 32 L114 32" fill="none" stroke="#a595ff" stroke-width="2.4"/></svg></button>
       </div>
       <div class="pipe-cap reveal"><span class="n" id="pipeN">1</span><p id="pipeT"></p></div>
-      <div class="controls reveal" style="margin-top:.6rem"><span class="note">Mortgage example: the history before the first forecast, 1,298 weeks. Patch size is from the model configuration.&#8288;<span class="cite">[5]</span></span></div>
+      <div class="controls reveal" style="margin-top:.6rem"><span class="note">Mortgage example: the history before the first forecast, 1,298 weeks. Patch size is from the model configuration.&#8288;<span class="cite">[2]</span></span></div>
     </div>
   </section>
 
@@ -615,20 +615,20 @@
         <h3>Chronos-2</h3>
         <ol>
           <li value="1">Ansari, A. F., Shchur, O., Küken, J., Auer, A., Han, B., Mercado, P., et al. (2025). Chronos-2: From univariate to universal forecasting. <i>arXiv preprint</i> arXiv:2510.15821. <a href="https://arxiv.org/abs/2510.15821">arxiv.org/abs/2510.15821</a></li>
-          <li value="5">Amazon. <code>amazon/chronos-2</code> pretrained weights and configuration, Hugging Face. Parameter count and patch size as read from the model in our run.</li>
-          <li value="6">Ansari, A. F., Stella, L., Turkmen, C., Zhang, X., Mercado, P., Shen, H., et al. (2024). Chronos: Learning the language of time series. <i>Transactions on Machine Learning Research</i>. <a href="https://arxiv.org/abs/2403.07815">arxiv.org/abs/2403.07815</a></li>
+          <li value="2">Amazon. <code>amazon/chronos-2</code> pretrained weights and configuration, Hugging Face. Parameter count and patch size as read from the model in our run.</li>
+          <li value="3">Ansari, A. F., Stella, L., Turkmen, C., Zhang, X., Mercado, P., Shen, H., et al. (2024). Chronos: Learning the language of time series. <i>Transactions on Machine Learning Research</i>. <a href="https://arxiv.org/abs/2403.07815">arxiv.org/abs/2403.07815</a></li>
         </ol>
         <h3>ARIMA</h3>
         <ol>
-          <li value="2">Shumway, R. H., and Stoffer, D. S. (2025). <i>Time Series Analysis and Its Applications: With R Examples</i> (5th ed.). Springer. Chapter 3, ARIMA Models. <a href="https://doi.org/10.1007/978-3-031-70584-7">doi.org/10.1007/978-3-031-70584-7</a></li>
-          <li value="7">Box, G. E. P., Jenkins, G. M., Reinsel, G. C., and Ljung, G. M. (2015). <i>Time Series Analysis: Forecasting and Control</i> (5th ed.). Wiley.</li>
-          <li value="8">Ljung, G. M., and Box, G. E. P. (1978). On a measure of lack of fit in time series models. <i>Biometrika</i>, 65(2), 297–303.</li>
-          <li value="9">R Core Team. <i>R: A Language and Environment for Statistical Computing</i>. R Foundation for Statistical Computing, Vienna. Models fitted with <code>arima()</code> in the stats package.</li>
+          <li value="4">Shumway, R. H., and Stoffer, D. S. (2025). <i>Time Series Analysis and Its Applications: With R Examples</i> (5th ed.). Springer. Chapter 3, ARIMA Models. <a href="https://doi.org/10.1007/978-3-031-70584-7">doi.org/10.1007/978-3-031-70584-7</a></li>
+          <li value="5">Box, G. E. P., Jenkins, G. M., Reinsel, G. C., and Ljung, G. M. (2015). <i>Time Series Analysis: Forecasting and Control</i> (5th ed.). Wiley.</li>
+          <li value="6">Ljung, G. M., and Box, G. E. P. (1978). On a measure of lack of fit in time series models. <i>Biometrika</i>, 65(2), 297–303.</li>
+          <li value="7">R Core Team. <i>R: A Language and Environment for Statistical Computing</i>. R Foundation for Statistical Computing, Vienna. Models fitted with <code>arima()</code> in the stats package.</li>
         </ol>
         <h3>Data</h3>
         <ol>
-          <li value="3">Freddie Mac. 30-Year Fixed Rate Mortgage Average in the United States [MORTGAGE30US]. Retrieved from FRED, Federal Reserve Bank of St. Louis, November 2026. <a href="https://fred.stlouisfed.org/series/MORTGAGE30US">fred.stlouisfed.org/series/MORTGAGE30US</a></li>
-          <li value="4">Board of Governors of the Federal Reserve System (US). Deposits, All Commercial Banks [DPSACBW027SBOG]. Retrieved from FRED, Federal Reserve Bank of St. Louis, November 2026. <a href="https://fred.stlouisfed.org/series/DPSACBW027SBOG">fred.stlouisfed.org/series/DPSACBW027SBOG</a></li>
+          <li value="8">Freddie Mac. 30-Year Fixed Rate Mortgage Average in the United States [MORTGAGE30US]. Retrieved from FRED, Federal Reserve Bank of St. Louis, November 2026. <a href="https://fred.stlouisfed.org/series/MORTGAGE30US">fred.stlouisfed.org/series/MORTGAGE30US</a></li>
+          <li value="9">Board of Governors of the Federal Reserve System (US). Deposits, All Commercial Banks [DPSACBW027SBOG]. Retrieved from FRED, Federal Reserve Bank of St. Louis, November 2026. <a href="https://fred.stlouisfed.org/series/DPSACBW027SBOG">fred.stlouisfed.org/series/DPSACBW027SBOG</a></li>
         </ol>
       </div>
     </div>
@@ -765,7 +765,7 @@
   const sc = DATA.scale, zv = ((sc.last - sc.mean) / sc.sd).toFixed(2);
   const PIPE = [
     `Standardize the history with its own mean and standard deviation, then apply sinh<sup>−1</sup> to damp extreme values.&#8288;<span class="cite">[1]</span> Mortgage example: <code>(${sc.last.toFixed(2)} − ${sc.mean.toFixed(2)}) / ${sc.sd.toFixed(2)} = ${zv}</code>. After this, a rate near 7 and a dollar series near 18,000 look alike to the model.`,
-    `Cut the scaled history into consecutive blocks of 16 weeks, called patches.&#8288;<span class="cite">[1,5]</span> Our ${sc.n.toLocaleString()} weeks become about ${Math.round(sc.n / 16)} patches. Each patch is one input to the network, the way a word is one input to a language model.`,
+    `Cut the scaled history into consecutive blocks of 16 weeks, called patches.&#8288;<span class="cite">[1,2]</span> Our ${sc.n.toLocaleString()} weeks become about ${Math.round(sc.n / 16)} patches. Each patch is one input to the network, the way a word is one input to a language model.`,
     `A transformer encoder processes the patches. Its attention layers let each patch use information from every other patch in the history.&#8288;<span class="cite">[1]</span>`,
     `For each future week the model outputs 21 quantiles directly.&#8288;<span class="cite">[1]</span> We use the 50th percentile as the forecast, and the 10th and 90th as the 80% prediction interval.`,
     `Reverse the scaling to return to percent or dollars.&#8288;<span class="cite">[1]</span> At no step was any parameter estimated from our series.`,
