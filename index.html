@@ -76,21 +76,21 @@
   .hero > .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; background-image: linear-gradient(var(--line-ink) 1px, transparent 1px), linear-gradient(90deg, var(--line-ink) 1px, transparent 1px); background-size: 40px 40px; -webkit-mask-image: radial-gradient(70% 70% at 50% 45%, #000, transparent); mask-image: radial-gradient(70% 70% at 50% 45%, #000, transparent); }
   .hero > .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 40%, color-mix(in srgb, var(--accent-2) 20%, transparent) 50%, transparent 60%); background-size: 250% 100%; animation: sweep 9s linear infinite; }
   @keyframes sweep { from { background-position: 150% 0; } to { background-position: -100% 0; } }
-  .pill { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .9rem; border-radius: 999px; border: 1px solid var(--line-ink); background: rgb(255 255 255 / .06); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-2); }
-  .hero h1 { font-size: clamp(2.8rem, 7.5vw, 5.6rem); margin: 1rem 0 .4rem; letter-spacing: -.035em; }
+  .pill { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1.1rem; border-radius: 999px; border: 1px solid var(--line-ink); background: color-mix(in srgb, var(--on-ink) 8%, var(--ink)); font-size: clamp(.85rem, 1.25vw, 1.05rem); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-2); }
+  .hero h1 { font-size: clamp(3.4rem, 9.6vw, 7.6rem); margin: 1rem 0 .4rem; letter-spacing: -.035em; }
   .hero h1 .a { color: var(--arima); } .hero h1 .c { color: var(--chronos); }
   .hero h1 .vs { font-size: .45em; letter-spacing: .08em; vertical-align: middle; margin: 0 .35em; color: var(--on-ink-soft); }
-  .hero .lede { font-size: clamp(1.05rem, 1.9vw, 1.35rem); color: var(--on-ink-soft); max-width: 56ch; margin-inline: auto; }
-  .corners { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.2rem; align-items: stretch; margin: 2.2rem auto 1.4rem; max-width: 920px; }
-  .corner { text-align: left; padding: 1.2rem 1.4rem; border-radius: var(--radius); background: rgb(255 255 255 / .05); border: 1px solid var(--line-ink); border-top: 4px solid var(--c); }
-  .corner small { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
-  .corner b { display: block; font-family: var(--font-display); font-size: 1.7rem; line-height: 1.15; margin: .15rem 0 .3rem; }
-  .corner span { color: var(--on-ink-soft); font-size: .98rem; }
+  .hero .lede { font-size: clamp(1.25rem, 2.5vw, 1.85rem); color: var(--on-ink-soft); max-width: 50ch; margin-inline: auto; }
+  .corners { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.2rem; align-items: stretch; margin: 2.2rem auto 1.4rem; max-width: 1120px; }
+  .corner { text-align: left; padding: 1.4rem 1.7rem; border-radius: var(--radius); background: color-mix(in srgb, var(--on-ink) 7%, var(--ink)); border: 1px solid var(--line-ink); border-top: 4px solid var(--c); }
+  .corner small { display: block; font-size: clamp(.8rem, 1.15vw, .98rem); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+  .corner b { display: block; font-family: var(--font-display); font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.15; margin: .15rem 0 .3rem; }
+  .corner span { color: var(--on-ink-soft); font-size: clamp(1.05rem, 1.65vw, 1.35rem); }
   .corner.a { --c: var(--arima); } .corner.c { --c: var(--chronos); }
   .js .corner.a.reveal { transform: translateX(-70px); } .js .corner.c.reveal { transform: translateX(70px); }
   .js .corner.reveal.in { transform: none; }
-  .vs-badge { align-self: center; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 900; background: var(--on-ink); color: var(--ink); }
-  .byline { color: var(--on-ink-soft); font-size: .95rem; margin: 0 auto; }
+  .vs-badge { align-self: center; width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 900; font-size: 1.3rem; background: var(--on-ink); color: var(--ink); }
+  .byline { color: var(--on-ink-soft); font-size: clamp(1.05rem, 1.7vw, 1.4rem); margin: 0 auto; }
   @media (max-width: 720px) { .corners { grid-template-columns: 1fr; } .vs-badge { justify-self: center; } }
 
   /* ===== Chapter header ===== */
@@ -100,6 +100,8 @@
   .chapter-head .kicker { font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
   .band-dark .chapter-head .kicker { color: var(--accent-2); }
   .chapter-head h2 { margin: .2rem 0 0; max-width: 26ch; }
+  .chapter-head.solo h2 { margin: 0; max-width: 36ch; color: var(--accent); }
+  .band-dark .chapter-head.solo h2 { color: var(--accent-2); }
   @media (max-width: 640px) { .chapter-head { grid-template-columns: 1fr; gap: .5rem; } }
 
   /* ===== Shared pieces ===== */
@@ -328,9 +330,9 @@
   <!-- ============ 01 QUESTION ============ -->
   <section id="c1">
     <div class="wrap">
-      <header class="chapter-head reveal">
+      <header class="chapter-head solo reveal">
         <span class="chapter-num" aria-hidden="true">01</span>
-        <div><span class="kicker">The question</span><h2>Every ARIMA forecast needs an analyst. A pretrained model claims it does not.</h2></div>
+        <div><h2>The Research Question</h2></div>
       </header>
       <div class="ways">
         <div class="card way a reveal">
@@ -357,9 +359,9 @@
   <!-- ============ 02 DATA ============ -->
   <section id="c2" class="band-tint">
     <div class="wrap">
-      <header class="chapter-head reveal">
+      <header class="chapter-head solo reveal">
         <span class="chapter-num" aria-hidden="true">02</span>
-        <div><span class="kicker">The data</span><h2>Two weekly banking series from FRED, January 2000 to November 2026</h2></div>
+        <div><h2>The Data: Mortgage Rates and Deposits, <span style="white-space: nowrap">January 2000–November 2026</span></h2></div>
       </header>
       <div class="cols">
         <div class="arena reveal">
@@ -378,9 +380,9 @@
   <!-- ============ 03 ARIMA (method) ============ -->
   <section id="c3">
     <div class="wrap">
-      <header class="chapter-head reveal">
+      <header class="chapter-head solo reveal">
         <span class="chapter-num" aria-hidden="true">03</span>
-        <div><span class="kicker">In this corner · ARIMA</span><h2>ARIMA: one model for each series, identified by hand</h2></div>
+        <div><h2>In this corner · ARIMA</h2></div>
       </header>
       <div class="cols" style="--cols: 1fr 1fr">
         <ol class="steps reveal" id="steps">
@@ -408,9 +410,9 @@
   <!-- ============ 04 CHRONOS ============ -->
   <section id="c4" class="band-dark grid-bg">
     <div class="wrap">
-      <header class="chapter-head reveal">
+      <header class="chapter-head solo reveal">
         <span class="chapter-num" aria-hidden="true">04</span>
-        <div><span class="kicker">In the other corner · Chronos-2</span><h2>Chronos-2: a pretrained model that forecasts without being fitted to our data</h2></div>
+        <div><h2>In the other corner · Chronos-2</h2></div>
       </header>
       <div class="cols" style="--cols: 1fr 1.35fr">
         <ul class="what reveal">
@@ -436,9 +438,9 @@
   <!-- ============ 05 HOW ============ -->
   <section id="c5">
     <div class="wrap">
-      <header class="chapter-head reveal">
+      <header class="chapter-head solo reveal">
         <span class="chapter-num" aria-hidden="true">05</span>
-        <div><span class="kicker">Inside Chronos-2</span><h2>How Chronos-2 turns a history into a forecast</h2></div>
+        <div><h2>Inside Chronos-2</h2></div>
       </header>
       <div class="pipe reveal" id="pipe">
         <button class="stage-btn"><small>STEP 1</small><b>Scale</b>
@@ -460,9 +462,9 @@
   <!-- ============ 06 RULES ============ -->
   <section id="c6" class="band-tint">
     <div class="wrap">
-      <header class="chapter-head reveal">
+      <header class="chapter-head solo reveal">
         <span class="chapter-num" aria-hidden="true">06</span>
-        <div><span class="kicker">The rules</span><h2>Eight rounds of 13 weeks, and no model sees past its origin</h2></div>
+        <div><h2>The Rules</h2></div>
       </header>
       <div class="cols" style="--cols: 1.45fr 1fr">
         <div class="arena reveal">
@@ -485,9 +487,9 @@
   <!-- ============ 07 ARIMA FIT (results) ============ -->
   <section id="c6b">
     <div class="wrap">
-      <header class="chapter-head reveal">
+      <header class="chapter-head solo reveal">
         <span class="chapter-num" aria-hidden="true">07</span>
-        <div><span class="kicker">Results · the ARIMA fit</span><h2>ARIMA: the models we identified, and what the residuals show</h2></div>
+        <div><h2>Results: The ARIMA Fit</h2></div>
       </header>
       <div class="cols" style="--cols: 1fr 1.3fr">
         <div class="reveal">
@@ -544,9 +546,9 @@
   <!-- ============ 09 INTERVALS ============ -->
   <section id="c9">
     <div class="wrap">
-      <header class="chapter-head reveal">
+      <header class="chapter-head solo reveal">
         <span class="chapter-num" aria-hidden="true">10</span>
-        <div><span class="kicker">Beyond the score</span><h2>Did the 80% prediction intervals hold, and how fast does accuracy fade?</h2></div>
+        <div><h2>Prediction Intervals and Accuracy</h2></div>
       </header>
       <div class="cols" id="beyond">
         <div class="arena reveal">
@@ -571,9 +573,9 @@
   <!-- ============ 10 VERDICT ============ -->
   <section id="c10" class="band-dark grid-bg">
     <div class="wrap">
-      <header class="chapter-head reveal">
+      <header class="chapter-head solo reveal">
         <span class="chapter-num" aria-hidden="true">11</span>
-        <div><span class="kicker">Final verdict</span><h2>Final score: one match each, and the trend decided it</h2></div>
+        <div><h2>Final Verdict</h2></div>
       </header>
       <div class="finals reveal" id="finals"></div>
       <div class="cols" style="--cols: 1.5fr 1fr">
@@ -596,9 +598,9 @@
   <!-- ============ 11 REFERENCES ============ -->
   <section id="c11" class="band-tint">
     <div class="wrap">
-      <header class="chapter-head reveal">
+      <header class="chapter-head solo reveal">
         <span class="chapter-num" aria-hidden="true">12</span>
-        <div><span class="kicker">Sources</span><h2>References</h2></div>
+        <div><h2>References</h2></div>
       </header>
       <div class="refs reveal">
         <h3>Chronos-2</h3>
