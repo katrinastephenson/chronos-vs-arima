@@ -455,7 +455,7 @@
           <svg viewBox="0 0 120 64" aria-hidden="true"><line x1="22" y1="6" x2="22" y2="56" stroke="#6f63b8"/><text x="19" y="14" text-anchor="end" fill="#b9aedb" font-size="9">7%</text><text x="19" y="52" text-anchor="end" fill="#b9aedb" font-size="9">6%</text><path d="M24 36 L38 30 L52 34 L66 32" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M66 32 L114 14 L114 50 Z" fill="rgb(165 149 255 / .28)"/><path d="M66 32 L114 32" fill="none" stroke="#a595ff" stroke-width="2.4"/></svg></button>
       </div>
       <div class="pipe-cap reveal"><span class="n" id="pipeN">1</span><p id="pipeT"></p></div>
-      <div class="controls reveal" style="margin-top:.6rem"><button class="btn light" id="pipeReplay">Replay</button><span class="note">Mortgage example: the history before the first forecast, 1,298 weeks. Patch size is from the model configuration.&#8288;<span class="cite">[5]</span></span></div>
+      <div class="controls reveal" style="margin-top:.6rem"><span class="note">Mortgage example: the history before the first forecast, 1,298 weeks. Patch size is from the model configuration.&#8288;<span class="cite">[5]</span></span></div>
     </div>
   </section>
 
@@ -761,11 +761,10 @@
     `For each future week the model outputs 21 quantiles directly.&#8288;<span class="cite">[1]</span> We use the 50th percentile as the forecast, and the 10th and 90th as the 80% prediction interval.`,
     `Reverse the scaling to return to percent or dollars.&#8288;<span class="cite">[1]</span> At no step was any parameter estimated from our series.`,
   ];
-  const stages = $$('#pipe .stage-btn'); let pipeTok = { dead: false };
+  const stages = $$('#pipe .stage-btn');
   const setStage = i => { stages.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); b.setAttribute('aria-pressed', k === i); }); $('#pipeN').textContent = i + 1; $('#pipeT').innerHTML = PIPE[i]; };
-  stages.forEach((b, i) => b.addEventListener('click', () => { pipeTok.dead = true; setStage(i); }));
-  PLAY.c5 = async () => { pipeTok.dead = true; const my = pipeTok = { dead: false }; if (reduce) return setStage(0); for (let i = 0; i < 5; i++) { if (my.dead) return; setStage(i); await wait(i === 0 ? 3400 : 2800); } };
-  $('#pipeReplay').addEventListener('click', () => PLAY.c5()); setStage(0);
+  stages.forEach((b, i) => b.addEventListener('click', () => setStage(i)));
+  setStage(0);
 
   // ---------- 06: rounds timeline ----------
   (() => {
